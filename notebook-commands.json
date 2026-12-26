@@ -1,0 +1,52 @@
+[
+  {
+    "id": "bash-env",
+    "label": "Bashscript notebook",
+    "content": "my-notebook --kernel bash",
+    "exec_mode": "oneshot",
+    "tags": [
+      "type:notebook",
+      "language:bash"
+    ]
+  },
+  {
+    "id": "typescript-env",
+    "label": "Typescript notebook",
+    "content": "my-notebook --kernel cdp-node",
+    "exec_mode": "oneshot",
+    "tags": [
+      "type:notebook",
+      "language:typescript"
+    ]
+  },
+  {
+    "id": "python-env",
+    "label": "Python notebook",
+    "content": "my-notebook --kernel python3",
+    "exec_mode": "oneshot",
+    "tags": [
+      "type:notebook",
+      "language:python"
+    ]
+  },
+  {
+    "id": "rust-env",
+    "label": "Rust notebook",
+    "content": "my-notebook --kernel rust",
+    "exec_mode": "oneshot",
+    "tags": [
+      "type:notebook",
+      "language:rust"
+    ]
+  },
+  {
+    "id": "golang-env",
+    "label": "Golang notebook",
+    "content": "my-notebook --kernel gonb",
+    "exec_mode": "oneshot",
+    "tags": [
+      "type:notebook",
+      "language:golang"
+    ]
+  }
+]
