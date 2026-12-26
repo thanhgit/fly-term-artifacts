@@ -1,5 +1,31 @@
 [
   {
+    "id": "shared-terminal",
+    "title": "Shared Terminal Platform",
+    "category": "COLLABORATION",
+    "description": "Share a live terminal with multiple participants. Collaborate with remote experts through a common operational interface.",
+    "href": "/demo/shared-terminal",
+    "tags": [
+      "Multi-user",
+      "Real-time",
+      "Web Terminal"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": true,
+    "visibility": "public"
+  },
+  {
     "id": "linux-playground",
     "title": "Linux Terminal Playground",
     "category": "DEVELOPER EXPERIENCE",
