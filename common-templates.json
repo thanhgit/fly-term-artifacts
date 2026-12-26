@@ -1,0 +1,460 @@
+[
+    {
+        "id": "server-health",
+        "name": "Server Health",
+        "description": "Inspect CPU, memory, disk, processes and system status.",
+        "source": "builtin",
+        "category": "Infrastructure",
+        "tags": ["Linux", "Monitoring", "Read-only"],
+        "version": "1.0.0",
+        "author": "Fly-Term",
+        "purpose": "observe",
+        "target_types": ["host"],
+        "execution_mode": "read-only",
+        "verified": true,
+        "featured": true,
+        "suggestions": [
+            {
+                "id": "system-overview",
+                "priority": 1,
+                "label": "Server Overview",
+                "description": "Get an overview of server health including CPU, RAM and processes.",
+                "use_cases": ["Start here to understand the overall server health."],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "exec syswatch",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "network-diagnosis",
+                "priority": 2,
+                "label": "Network Diagnosis",
+                "description": "Inspect network connectivity and potential network bottlenecks.",
+                "use_cases": ["When network congestion or connection failures are suspected."],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "exec netwatch",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "disk-diagnosis",
+                "priority": 2,
+                "label": "Disk Diagnosis",
+                "description": "Inspect disk usage, I/O activity and storage health.",
+                "use_cases": ["When disk space is running low, I/O is high or storage hardware issues are suspected."],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "exec diskwatch",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "kernel-diagnosis",
+                "priority": 3,
+                "label": "Kernel Diagnosis",
+                "description": "Inspect kernel-level issues and abnormal system latency.",
+                "use_cases": ["When the server freezes or experiences unusual lag despite CPU and disk not reaching their limits."],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "exec kernwatch",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            }
+        ]
+    },
+    {
+        "id": "nginx-inspector",
+        "name": "Nginx Inspector",
+        "description": "Inspect Nginx configuration, service status, access logs, error logs and network connectivity.",
+        "source": "builtin",
+        "category": "Web Server",
+        "tags": ["Nginx", "Linux", "HTTP", "Logs", "Diagnostics", "Read-only"],
+        "version": "1.0.0",
+        "author": "Fly-Term",
+        "purpose": "diagnose",
+        "target_types": ["host", "container"],
+        "execution_mode": "read-only",
+        "verified": true,
+        "suggestions": [
+            {
+                "id": "nginx-service-status",
+                "priority": 1,
+                "label": "Nginx Service Status",
+                "description": "Inspect Nginx service state, uptime and recent service activity.",
+                "use_cases": [
+                    "The website is unavailable or returns connection refused.",
+                    "Nginx appears to have stopped unexpectedly.",
+                    "The server was rebooted and the website did not come back online.",
+                    "A deployment was performed but the web service is not responding.",
+                    "The operator wants to check whether Nginx is active before investigating further.",
+                    "Nginx is repeatedly restarting or entering a failed state.",
+                    "The application is unavailable but the root cause is not yet known."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "systemctl status nginx --no-pager",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "nginx-config-validation",
+                "priority": 2,
+                "label": "Configuration Validation",
+                "description": "Validate Nginx configuration syntax and inspect the effective configuration.",
+                "use_cases": [
+                    "Nginx fails to start after a configuration change.",
+                    "A deployment or configuration update was performed and the operator wants to validate syntax.",
+                    "Nginx reports an error such as unexpected token, duplicate directive or missing configuration file.",
+                    "A reverse proxy or virtual host is not behaving as expected.",
+                    "The operator suspects that an included configuration file is invalid.",
+                    "The effective configuration may differ from the configuration file the operator recently edited.",
+                    "The operator wants to inspect server blocks, upstream definitions or listening directives."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "nginx -T",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "nginx-error-logs",
+                "priority": 2,
+                "label": "Error Log Analysis",
+                "description": "Inspect Nginx error logs to identify upstream failures, permission errors and request processing problems.",
+                "use_cases": [
+                    "The website returns HTTP 500, 502, 503 or 504.",
+                    "Nginx is running but requests are failing.",
+                    "The reverse proxy cannot connect to an upstream application.",
+                    "Logs contain messages such as connect() failed, upstream timed out or permission denied.",
+                    "A website becomes intermittently unavailable.",
+                    "The application server is healthy but Nginx reports upstream errors.",
+                    "The operator wants to investigate errors around a recent deployment or incident."
+                ],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "tail -n 100 /var/log/nginx/error.log",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "nginx-access-logs",
+                "priority": 2,
+                "label": "Access Log Analysis",
+                "description": "Inspect HTTP request patterns, response codes and client request activity.",
+                "use_cases": [
+                    "The website is slow and the operator wants to identify unusual request patterns.",
+                    "There is a sudden increase in HTTP 404, 403 or 5xx responses.",
+                    "The operator suspects a crawler, bot or abnormal traffic spike.",
+                    "A specific endpoint is failing but the application logs do not explain why.",
+                    "Users report that only certain pages or API routes are unavailable.",
+                    "The operator wants to correlate client requests with an incident time.",
+                    "The operator suspects that traffic is reaching the wrong virtual host."
+                ],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "tail -n 100 /var/log/nginx/access.log",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "nginx-network-listeners",
+                "priority": 2,
+                "label": "Nginx Network Listeners",
+                "description": "Inspect listening TCP ports and identify processes bound to HTTP and HTTPS ports.",
+                "use_cases": [
+                    "The website cannot be accessed from outside the server.",
+                    "Nginx is active but port 80 or 443 does not appear to be listening.",
+                    "The operator suspects a port conflict with another web server.",
+                    "Nginx is listening on an unexpected address or interface.",
+                    "A reverse proxy or firewall configuration was changed recently.",
+                    "The operator wants to distinguish an application problem from a listening-port problem."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "ss -lntp",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            }
+        ]
+    },
+    {
+        "id": "my-docker-monitor",
+        "name": "My Docker Monitor",
+        "description": "Monitor Docker containers, resource consumption, runtime configuration and storage usage.",
+        "source": "custom",
+        "category": "Container",
+        "tags": ["Docker", "Container", "Monitoring", "Logs", "Read-only"],
+        "version": "1.0.0",
+        "author": "My Workspace",
+        "purpose": "observe",
+        "target_types": ["host"],
+        "execution_mode": "read-only",
+        "suggestions": [
+            {
+                "id": "docker-container-overview",
+                "priority": 1,
+                "label": "Container Overview",
+                "description": "Inspect running and stopped containers and their current states.",
+                "use_cases": [
+                    "The operator wants to understand which containers are currently running.",
+                    "An application is unavailable and the operator suspects its container has stopped.",
+                    "A deployment was performed and the operator wants to confirm that the expected containers exist.",
+                    "A container unexpectedly exited or is repeatedly restarting.",
+                    "The operator wants to identify containers that are not in the expected state.",
+                    "There are multiple services and the operator needs an overview before investigating a specific container.",
+                    "The operator wants to identify container names, images, uptime and published ports."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "docker ps -a",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "docker-resource-monitor",
+                "priority": 2,
+                "label": "Container Resource Monitor",
+                "description": "Inspect CPU, memory, network and block I/O consumption of running containers.",
+                "use_cases": [
+                    "The host is experiencing high CPU or memory utilization.",
+                    "An application becomes slow when traffic increases.",
+                    "The operator suspects a container is consuming excessive resources.",
+                    "The host is running out of available memory despite apparently normal application behavior.",
+                    "A container may be approaching its memory limit.",
+                    "The operator wants to compare resource consumption across running containers.",
+                    "A container appears idle or unexpectedly consumes significant resources.",
+                    "The operator suspects abnormal block I/O or network activity."
+                ],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "docker stats",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "docker-container-inspect",
+                "priority": 2,
+                "label": "Container Configuration Inspector",
+                "description": "Inspect container runtime configuration, environment, mounts, networks and resource limits.",
+                "use_cases": [
+                    "A container behaves differently between development and production.",
+                    "The operator suspects an incorrect environment variable or startup configuration.",
+                    "An application cannot access a mounted file or directory.",
+                    "A container cannot communicate with another container.",
+                    "The operator wants to verify configured CPU and memory limits.",
+                    "A container uses an unexpected image, entrypoint or command.",
+                    "The operator suspects that a volume or port mapping is incorrect."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "docker inspect <container>",
+                "parameters": [
+                    {
+                    "name": "container",
+                    "description": "Container name or ID to inspect.",
+                    "param_type": "string",
+                    "required": true,
+                    "default_value": null,
+                    "validation_regex": null
+                    }
+                ],
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "docker-container-logs",
+                "priority": 3,
+                "label": "Container Log Inspector",
+                "description": "Inspect recent container output and identify application startup failures or runtime errors.",
+                "use_cases": [
+                    "A container exits shortly after startup.",
+                    "An application returns errors but the container is still running.",
+                    "A service becomes unhealthy after a deployment.",
+                    "The operator suspects a missing environment variable, dependency or configuration file.",
+                    "A container repeatedly restarts and the operator wants to identify the original failure.",
+                    "The application reports database connection failures or external API errors.",
+                    "The operator wants to inspect logs around the time an incident occurred."
+                ],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "docker logs --tail 100 <container>",
+                "parameters": [
+                    {
+                    "name": "container",
+                    "description": "Container name or ID.",
+                    "param_type": "string",
+                    "required": true,
+                    "default_value": null,
+                    "validation_regex": null
+                    }
+                ],
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "docker-storage-overview",
+                "priority": 2,
+                "label": "Docker Storage Overview",
+                "description": "Inspect Docker disk usage across images, containers, volumes and build cache.",
+                "use_cases": [
+                    "The host disk is running out of space.",
+                    "Docker workloads are consuming more disk space than expected.",
+                    "The operator suspects accumulated unused images or build cache.",
+                    "Container logs or writable layers may be consuming excessive storage.",
+                    "A deployment fails because there is insufficient disk space.",
+                    "The operator wants to understand Docker storage consumption before considering cleanup.",
+                    "Disk usage increases even though the number of running containers remains unchanged."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "docker system df -v",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            }
+        ]
+    },
+    {
+        "id": "kubernetes-audit",
+        "name": "Kubernetes Audit",
+        "description": "Review cluster resources, workloads, resource consumption, RBAC and configuration risks.",
+        "source": "shared",
+        "category": "Kubernetes",
+        "tags": ["Kubernetes", "K8s", "Security", "Audit", "Monitoring", "Read-only"],
+        "version": "2.1.0",
+        "author": "DevOps Expert",
+        "organization": "Community",
+        "purpose": "audit",
+        "target_types": ["cluster"],
+        "execution_mode": "read-only",
+        "verified": true,
+        "featured": true,
+        "suggestions": [
+            {
+                "id": "k8s-cluster-overview",
+                "priority": 1,
+                "label": "Cluster Overview",
+                "description": "Inspect Kubernetes nodes, namespaces and overall cluster resource organization.",
+                "use_cases": [
+                    "The operator needs an initial overview of an unfamiliar cluster.",
+                    "A workload is unavailable and the operator does not know which node or namespace is involved.",
+                    "The operator wants to verify node readiness after a cluster upgrade or maintenance.",
+                    "There are suspected node failures or scheduling capacity problems.",
+                    "The operator wants to identify nodes that are NotReady or have unexpected status.",
+                    "The cluster contains multiple namespaces and the operator needs to understand its organization.",
+                    "The operator wants to establish cluster context before investigating a reported incident."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "kubectl get nodes -o wide && kubectl get namespaces",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "k8s-workload-health",
+                "priority": 1,
+                "label": "Workload Health Inspector",
+                "description": "Inspect pods, deployments and workload states across namespaces.",
+                "use_cases": [
+                    "An application deployed to Kubernetes is unavailable.",
+                    "Pods remain in Pending, CrashLoopBackOff, ImagePullBackOff or Error states.",
+                    "A deployment does not reach its expected number of available replicas.",
+                    "A rollout appears incomplete or some replicas are unavailable.",
+                    "An application becomes unstable after a new image or configuration was deployed.",
+                    "The operator wants to identify unhealthy workloads across all namespaces.",
+                    "A service has no healthy backend pods or unexpectedly loses replicas.",
+                    "The operator wants to distinguish scheduling failures from application startup failures."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "kubectl get pods,deployments,statefulsets,daemonsets -A -o wide",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "k8s-events-inspector",
+                "priority": 2,
+                "label": "Cluster Events Inspector",
+                "description": "Inspect recent Kubernetes events to identify scheduling, image, volume and runtime failures.",
+                "use_cases": [
+                    "A pod remains Pending without an obvious explanation.",
+                    "A workload repeatedly fails to start or restart.",
+                    "Kubernetes reports FailedScheduling, FailedMount or FailedAttachVolume.",
+                    "A pod cannot pull its container image.",
+                    "A node reports MemoryPressure, DiskPressure or other abnormal conditions.",
+                    "A deployment was performed and the operator wants to investigate related cluster events.",
+                    "The operator suspects resource quota, admission policy or scheduling constraints.",
+                    "The workload status does not provide enough detail to identify the cause of failure."
+                ],
+                "category": "command",
+                "exec_mode": "tty",
+                "content": "kubectl get events -A --sort-by=.metadata.creationTimestamp",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "k8s-resource-consumption",
+                "priority": 2,
+                "label": "Resource Consumption Audit",
+                "description": "Inspect CPU and memory consumption across nodes and pods.",
+                "use_cases": [
+                    "The cluster experiences high CPU or memory utilization.",
+                    "Pods are repeatedly evicted or terminated due to memory pressure.",
+                    "A workload becomes slow when traffic increases.",
+                    "The operator suspects that resource requests or limits are incorrectly configured.",
+                    "One node appears more heavily loaded than other nodes.",
+                    "The operator wants to identify pods consuming disproportionate resources.",
+                    "The cluster has insufficient capacity to schedule additional workloads.",
+                    "A Horizontal Pod Autoscaler behaves unexpectedly and resource consumption needs investigation."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "kubectl top nodes && kubectl top pods -A --sort-by=cpu",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "k8s-rbac-audit",
+                "priority": 3,
+                "label": "RBAC Permission Audit",
+                "description": "Inspect Kubernetes roles and bindings to understand access assignments and potential excessive permissions.",
+                "use_cases": [
+                    "The operator wants to review who has access to cluster resources.",
+                    "A user or service account unexpectedly has permission to modify production workloads.",
+                    "The cluster is being prepared for a security audit.",
+                    "The operator suspects excessive privileges granted through ClusterRoleBinding.",
+                    "A service account has more permissions than its workload requires.",
+                    "An application receives Forbidden errors when accessing the Kubernetes API.",
+                    "The operator wants to understand the relationship between roles, service accounts and bindings.",
+                    "A new team or application has been granted Kubernetes access and its permissions need review."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "kubectl get clusterrolebindings && kubectl get rolebindings -A",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            },
+            {
+                "id": "k8s-network-policy-audit",
+                "priority": 3,
+                "label": "Network Policy Audit",
+                "description": "Inspect Kubernetes network policies and service exposure configuration.",
+                "use_cases": [
+                    "Pods cannot communicate with each other despite appearing healthy.",
+                    "An application cannot reach an upstream service in another namespace.",
+                    "The operator suspects a NetworkPolicy is blocking expected traffic.",
+                    "The cluster is being reviewed for overly permissive or missing network isolation.",
+                    "A service is exposed unexpectedly through NodePort or LoadBalancer.",
+                    "A recent network configuration change caused connectivity failures.",
+                    "The operator wants to understand how services and network policies are distributed across namespaces."
+                ],
+                "category": "command",
+                "exec_mode": "oneshot",
+                "content": "kubectl get networkpolicies -A && kubectl get services -A -o wide",
+                "risk_level": "read_only",
+                "privilege_level": "user"
+            }
+        ]
+    }
+]
