@@ -1,0 +1,348 @@
+[
+  {
+    "id": "shared-terminal",
+    "title": "Shared Terminal Platform",
+    "category": "COLLABORATION",
+    "description": "Share a live terminal with multiple participants. Collaborate with remote experts through a common operational interface.",
+    "href": "/demo/shared-terminal",
+    "tags": [
+      "Multi-user",
+      "Real-time",
+      "Web Terminal"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": true,
+    "visibility": "public"
+  },
+  {
+    "id": "jev-ai",
+    "title": "JEV AI Operations Assistant",
+    "category": "AI ASSISTANCE",
+    "description": "Understand terminal context, explain commands, identify operational risks and recommend next steps while keeping humans in control.",
+    "href": "/demo/jev-ai",
+    "tags": [
+      "AI",
+      "Context-aware",
+      "Human approval"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": true,
+    "visibility": "public"
+  },
+  {
+    "id": "command-guard",
+    "title": "Context-based Command Guard",
+    "category": "SECURITY",
+    "description": "Evaluate commands based on execution context, environment, permissions and potential operational impact.",
+    "href": "/demo/command-guard",
+    "tags": [
+      "Risk Assessment",
+      "GUARD",
+      "EXPLAIN"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": true,
+    "visibility": "public"
+  },
+  {
+    "id": "sandbox",
+    "title": "Isolated Operations Environment",
+    "category": "ISOLATION",
+    "description": "Execute operational tasks inside controlled environments with filesystem and network boundaries.",
+    "href": "/demo/sandbox",
+    "tags": [
+      "Sandbox",
+      "bwrap",
+      "Docker"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": true,
+    "visibility": "public"
+  },
+  {
+    "id": "observability",
+    "title": "System Observability Platform",
+    "category": "OBSERVABILITY",
+    "description": "Observe command effects, process execution, filesystem changes, network activity and kernel events.",
+    "href": "/demo/observability",
+    "tags": [
+      "Tracee",
+      "OverlayFS",
+      "Audit"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": true,
+    "visibility": "public"
+  },
+  {
+    "id": "server-health",
+    "title": "Server Health Agent",
+    "category": "OPERATIONS",
+    "description": "Monitor server health, detect early warning signals and generate operational recommendations.",
+    "href": "/demo/server-health",
+    "tags": [
+      "Health Check",
+      "Anomaly Detection",
+      "Prediction"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  },
+  {
+    "id": "infrastructure-center",
+    "title": "Infrastructure Operations Center",
+    "category": "INFRASTRUCTURE",
+    "description": "Manage distributed terminal sessions, operators, Docker and Kubernetes environments.",
+    "href": "/demo/dashboard",
+    "tags": [
+      "Dashboard",
+      "Monitoring",
+      "Kubernetes"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": true,
+    "visibility": "public"
+  },
+  {
+    "id": "ops-marketplace",
+    "title": "Ops Playbook Marketplace",
+    "category": "OPERATIONS",
+    "description": "Discover reusable operational playbooks and workflows provided by independent experts.",
+    "href": "/demo/ops-templates",
+    "tags": [
+      "Playbooks",
+      "Automation",
+      "Marketplace"
+    ],
+    "owner": {
+      "id": "fly-term-1trien",
+      "name": "Fly-Term",
+      "ownerType": "company",
+      "website": "https://fly-term.1trien.tech",
+      "email": "nhattrientech@gmail.com",
+      "avatar": "https://fly-term.1trien.tech/logo.ico",
+      "verified": true
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  },
+  {
+    "id": "linux-playground",
+    "title": "Linux Terminal Playground",
+    "category": "DEVELOPER EXPERIENCE",
+    "description": "Explore Linux commands in an interactive environment without affecting a production system.",
+    "href": "/demo/linux-playground",
+    "tags": [
+      "Linux",
+      "CLI",
+      "Learning"
+    ],
+    "owner": {
+      "id": "community",
+      "name": "Community",
+      "ownerType": "community",
+      "verified": false
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  },
+  {
+    "id": "docker-lab",
+    "title": "Docker Lab",
+    "category": "CONTAINERS",
+    "description": "Experiment with Docker containers, images, volumes and networking through a shared terminal.",
+    "href": "/demo/docker-lab",
+    "tags": [
+      "Docker",
+      "Containers",
+      "Networking"
+    ],
+    "owner": {
+      "id": "community",
+      "name": "Community",
+      "ownerType": "community",
+      "verified": false
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  },
+  {
+    "id": "kubernetes-lab",
+    "title": "Kubernetes Learning Lab",
+    "category": "INFRASTRUCTURE",
+    "description": "Learn Kubernetes operations through practical command-line exercises.",
+    "href": "/demo/kubernetes-lab",
+    "tags": [
+      "Kubernetes",
+      "kubectl",
+      "DevOps"
+    ],
+    "owner": {
+      "id": "community",
+      "name": "Community",
+      "ownerType": "community",
+      "verified": false
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  },
+  {
+    "id": "shell-workshop",
+    "title": "Shell Scripting Workshop",
+    "category": "DEVELOPER EXPERIENCE",
+    "description": "Share shell scripts, explain execution flows and demonstrate practical automation.",
+    "href": "/demo/shell-workshop",
+    "tags": [
+      "Bash",
+      "Scripting",
+      "Automation"
+    ],
+    "owner": {
+      "id": "community",
+      "name": "Community",
+      "ownerType": "community",
+      "verified": false
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  },
+  {
+    "id": "network-lab",
+    "title": "Network Troubleshooting Lab",
+    "category": "NETWORK",
+    "description": "Demonstrate DNS, connectivity, routing and network diagnostics using practical Linux commands.",
+    "href": "/demo/network-lab",
+    "tags": [
+      "Networking",
+      "Diagnostics",
+      "Linux"
+    ],
+    "owner": {
+      "id": "community",
+      "name": "Community",
+      "ownerType": "community",
+      "verified": false
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  },
+  {
+    "id": "overlayfs-lab",
+    "title": "OverlayFS Experiment Lab",
+    "category": "EXPERIMENTS",
+    "description": "Explore filesystem layers, modifications, snapshots and rollback workflows.",
+    "href": "/demo/overlayfs-lab",
+    "tags": [
+      "OverlayFS",
+      "Linux",
+      "Filesystem"
+    ],
+    "owner": {
+      "id": "community",
+      "name": "Community",
+      "ownerType": "community",
+      "verified": false
+    },
+    "demoType": "interactive",
+    "accessMode": "public",
+    "isOnline": false,
+    "featured": false,
+    "visibility": "public"
+  }
+]
