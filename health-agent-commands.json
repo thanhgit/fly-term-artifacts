@@ -1,0 +1,332 @@
+[
+  {
+    "id": "uptime",
+    "label": "System Uptime",
+    "content": "uptime",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:uptime"
+    ]
+  },
+  {
+    "id": "cpu-info",
+    "label": "CPU Information",
+    "content": "lscpu",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:cpu"
+    ]
+  },
+  {
+    "id": "cpu-load",
+    "label": "CPU Load & Pressure",
+    "content": "uptime; cat /proc/pressure/cpu",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:cpu",
+      "related_to:performance"
+    ]
+  },
+  {
+    "id": "memory",
+    "label": "Memory & Swap",
+    "content": "free -h",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:memory"
+    ]
+  },
+  {
+    "id": "disk-usage",
+    "label": "Disk Usage",
+    "content": "df -hT",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:disk",
+      "related_to:storage"
+    ]
+  },
+  {
+    "id": "disk-inodes",
+    "label": "Disk Inode Usage",
+    "content": "df -ih",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:disk",
+      "related_to:inode"
+    ]
+  },
+  {
+    "id": "disk-large-files",
+    "label": "Find Large Files in /var",
+    "content": "find /var -xdev -type f -size +500M -printf '%s %p\\n' 2>/dev/null",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:disk",
+      "related_to:storage",
+      "phase:investigation"
+    ]
+  },
+  {
+    "id": "top-cpu",
+    "label": "Top CPU Processes",
+    "content": "ps -eo pid,ppid,user,%cpu,%mem,rss,etime,comm --sort=-%cpu | head -15",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:cpu",
+      "related_to:process"
+    ]
+  },
+  {
+    "id": "top-memory",
+    "label": "Top Memory Processes",
+    "content": "ps -eo pid,ppid,user,%mem,rss,etime,comm --sort=-%mem | head -15",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:memory",
+      "related_to:process"
+    ]
+  },
+  {
+    "id": "failed-services",
+    "label": "Failed System Services",
+    "content": "systemctl --failed --no-pager",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:service"
+    ]
+  },
+  {
+    "id": "service-status",
+    "label": "Critical Services Status",
+    "content": "systemctl status nginx docker ssh --no-pager -l",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:service",
+      "related_to:web",
+      "related_to:docker"
+    ]
+  },
+  {
+    "id": "systemd-errors",
+    "label": "Recent System Errors",
+    "content": "journalctl -p err -b --no-pager -n 100",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:logs",
+      "related_to:error"
+    ]
+  },
+  {
+    "id": "systemd-warnings",
+    "label": "Recent System Warnings",
+    "content": "journalctl -p warning -b --no-pager -n 100",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:logs",
+      "risk_level:warning"
+    ]
+  },
+  {
+    "id": "kernel-errors",
+    "label": "Kernel Errors",
+    "content": "journalctl -k -p err -b --no-pager -n 100",
+    "tags": [
+      "task:health",
+      "infra:system",
+      "related_to:kernel",
+      "related_to:logs"
+    ]
+  },
+  {
+    "id": "docker-info",
+    "label": "Docker Engine Health",
+    "content": "docker info",
+    "tags": [
+      "task:health",
+      "infra:docker",
+      "related_to:container"
+    ]
+  },
+  {
+    "id": "docker-ps",
+    "label": "Docker Containers",
+    "content": "docker ps -a",
+    "tags": [
+      "task:health",
+      "infra:docker",
+      "related_to:container"
+    ]
+  },
+  {
+    "id": "docker-stats",
+    "label": "Docker Resource Usage",
+    "content": "docker stats --no-stream",
+    "tags": [
+      "task:health",
+      "infra:docker",
+      "related_to:container",
+      "related_to:cpu",
+      "related_to:memory"
+    ]
+  },
+  {
+    "id": "docker-disk",
+    "label": "Docker Storage Usage",
+    "content": "docker system df",
+    "tags": [
+      "task:health",
+      "infra:docker",
+      "related_to:disk",
+      "related_to:storage"
+    ]
+  },
+  {
+    "id": "docker-images",
+    "label": "Docker Images",
+    "content": "docker images",
+    "tags": [
+      "task:health",
+      "infra:docker",
+      "related_to:storage"
+    ]
+  },
+  {
+    "id": "network-interfaces",
+    "label": "Network Interfaces",
+    "content": "ip -brief address",
+    "tags": [
+      "task:health",
+      "related_to:network"
+    ]
+  },
+  {
+    "id": "network-routes",
+    "label": "Network Routes",
+    "content": "ip route",
+    "tags": [
+      "task:health",
+      "related_to:network",
+      "related_to:routing"
+    ]
+  },
+  {
+    "id": "listening-ports",
+    "label": "Listening Ports",
+    "content": "ss -tuln",
+    "tags": [
+      "task:health",
+      "related_to:network",
+      "related_to:security"
+    ]
+  },
+  {
+    "id": "network-summary",
+    "label": "Network Connection Summary",
+    "content": "ss -s",
+    "tags": [
+      "task:health",
+      "related_to:network",
+      "related_to:connection"
+    ]
+  },
+  {
+    "id": "network-errors",
+    "label": "Network Interface Errors",
+    "content": "ip -s link",
+    "tags": [
+      "task:health",
+      "related_to:network",
+      "phase:diagnostics"
+    ]
+  },
+  {
+    "id": "ssl-expiry",
+    "label": "SSL Certificate Expiry",
+    "content": "echo | openssl s_client -servername {{domain}} -connect {{domain}}:443 2>/dev/null | openssl x509 -noout -dates -issuer -subject",
+    "tasks": [
+      "task:health",
+      "related_to:ssl",
+      "related_to:security",
+      "related_to:certificate"
+    ]
+  },
+  {
+    "id": "ssl-verify",
+    "label": "SSL Certificate Verification",
+    "content": "openssl s_client -connect {{domain}}:443 -servername {{domain}} -verify_return_error </dev/null",
+    "tags": [
+      "task:health",
+      "related_to:ssl",
+      "related_to:security",
+      "related_to:certificate"
+    ]
+  },
+  {
+    "id": "certbot-status",
+    "label": "Certbot Certificate Status",
+    "content": "certbot certificates",
+    "tags": [
+      "task:health",
+      "related_to:ssl",
+      "related_to:certificate",
+      "related_to:renewal"
+    ]
+  },
+  {
+    "id": "backup-files",
+    "label": "Recent Backup Files",
+    "content": "find {{backup_dir}} -maxdepth 2 -type f -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | sort -r | head -20",
+    "tags": [
+      "task:health",
+      "task:backup",
+      "related_to:storage"
+    ]
+  },
+  {
+    "id": "backup-disk",
+    "label": "Backup Storage Usage",
+    "content": "df -h {{backup_dir}}",
+    "tags": [
+      "task:health",
+      "task:backup",
+      "related_to:disk",
+      "related_to:storage"
+    ]
+  },
+  {
+    "id": "backup-timers",
+    "label": "Scheduled Jobs & Timers",
+    "content": "systemctl list-timers --all --no-pager",
+    "tags": [
+      "task:health",
+      "task:backup",
+      "related_to:schedule",
+      "infra:system"
+    ]
+  },
+  {
+    "id": "backup-logs",
+    "label": "Backup Activity Logs",
+    "content": "journalctl --since '24 hours ago' --no-pager | grep -Ei 'backup|restic|borg|duplicity|error|failed' | tail -100",
+    "tags": [
+      "task:health",
+      "task:backup",
+      "related_to:logs",
+      "related_to:error"
+    ]
+  }
+]
