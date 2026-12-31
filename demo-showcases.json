@@ -24,28 +24,5 @@
     "isOnline": false,
     "featured": true,
     "visibility": "public"
-  },
-  {
-    "id": "linux-playground",
-    "title": "Linux Terminal Playground",
-    "category": "DEVELOPER EXPERIENCE",
-    "description": "Explore Linux commands in an interactive environment without affecting a production system.",
-    "href": "/demo/linux-playground",
-    "tags": [
-      "Linux",
-      "CLI",
-      "Learning"
-    ],
-    "owner": {
-      "id": "community",
-      "name": "Community",
-      "ownerType": "community",
-      "verified": false
-    },
-    "demoType": "interactive",
-    "accessMode": "public",
-    "isOnline": false,
-    "featured": false,
-    "visibility": "public"
   }
 ]
