@@ -1,15 +1,22 @@
 [
   {
     "id": "shared-terminal",
+    "caseGroup": "biz",
     "title": "Shared Terminal Platform",
     "category": "COLLABORATION",
     "description": "Chia sẻ phiên làm việc Terminal trực tiếp cho nhiều thành viên. Phối hợp xử lý sự cố cùng chuyên gia từ xa trên một giao diện vận hành thống nhất.",
-    "href": "/demo/shared-terminal",
     "sampleCommand": "fly-term share --session prod-debug",
+    "href": "/demo/shared-terminal",
+    "sourceUrl": null,
     "tags": [
       "Multi-user",
       "Real-time",
       "Web Terminal"
+    ],
+    "techStack": [
+      "Rust",
+      "WebSockets",
+      "Linux PTY"
     ],
     "owner": {
       "id": "fly-term-1trien",
@@ -22,8 +29,13 @@
     },
     "demoType": "interactive",
     "accessMode": "public",
+    "isolationLevel": "sandboxed",
+    "estimatedMinutes": 3,
+    "runCount": 0,
     "isOnline": false,
     "featured": true,
-    "visibility": "public"
+    "sortOrder": 100,
+    "visibility": "public",
+    "updatedAt": "2026-12-31T00:00:00Z"
   }
 ]
