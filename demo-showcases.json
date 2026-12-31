@@ -3,8 +3,9 @@
     "id": "shared-terminal",
     "title": "Shared Terminal Platform",
     "category": "COLLABORATION",
-    "description": "Share a live terminal with multiple participants. Collaborate with remote experts through a common operational interface.",
+    "description": "Chia sẻ phiên làm việc Terminal trực tiếp cho nhiều thành viên. Phối hợp xử lý sự cố cùng chuyên gia từ xa trên một giao diện vận hành thống nhất.",
     "href": "/demo/shared-terminal",
+    "sampleCommand": "fly-term share --session prod-debug",
     "tags": [
       "Multi-user",
       "Real-time",
